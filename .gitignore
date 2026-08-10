@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Private working notes. Deliberately not published — PROJECT_BRIEF.md holds
+# commercial strategy (domain plans, unformalized partnerships) alongside the
+# design rationale. The publishable half lives in DESIGN_NOTES.md; keep it
+# that way. Committing this once puts it in history permanently, and history
+# survives deletion, forks, and flipping the repo private.
+PROJECT_BRIEF.md
