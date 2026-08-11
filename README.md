@@ -56,7 +56,7 @@ predictable across AI chats and across vibe-coding tools:
 | `LINKS` | Ordered list of `{ label, url }`, optionally grouped under your own section headers |
 | `EMBEDS` | Optional — YouTube, Instagram, Bandcamp, Spotify, TikTok only |
 | `STYLE` | `archetype` (minimal / bold / dark / retro / editorial), `background` (plain / texture / pattern / animated), + one sentence of your own flavor text |
-| `PAGE STRUCTURE` | Fixed and verbatim: identity → links → embeds; primary links before social; single-column at every width; "Made with VibeGrove" footer |
+| `PAGE STRUCTURE` | Fixed and verbatim: identity → links → embeds; primary links before social; single-column at every width; "Grown from VibeGrove 🌱" footer |
 | `TECHNICAL REQUIREMENTS` | Fixed and verbatim: static, no backend, no login, mobile-first, links open in a new tab |
 
 `entity_type` doesn't change the schema — it changes which link categories the

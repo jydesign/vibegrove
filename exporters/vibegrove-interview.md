@@ -59,8 +59,10 @@ PAGE STRUCTURE (always include, verbatim, don't reword)
   links themselves
 - single column, one item per row — mobile-first, and stays single-column
   at desktop widths too rather than expanding into a grid
-- footer: small, unobtrusive line reading "Made with VibeGrove" linking to
-  vibegrovelinks.com
+- footer: small, unobtrusive line reading "Grown from VibeGrove 🌱" linking
+  to vibegrovelinks.com — inline at the end of the page in normal document
+  flow, never fixed or floating, and with enough bottom padding that a
+  builder's own floating badge doesn't sit on top of it
 
 TECHNICAL REQUIREMENTS (always include, verbatim, don't reword)
 - single responsive page, mobile-first
@@ -174,7 +176,7 @@ of the page so I can see the shape of it — something like:
    │  │  YouTube embed    │  │
    │  └───────────────────┘  │
    │                         │
-   │   Made with VibeGrove   │
+   │ Grown from VibeGrove 🌱 │
    └─────────────────────────┘
    ```
 

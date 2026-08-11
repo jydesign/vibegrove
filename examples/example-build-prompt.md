@@ -61,7 +61,7 @@ anything should change:
 │  │  "Beach Erosion"  │  │
 │  └───────────────────┘  │
 │                         │
-│   Made with VibeGrove   │
+│ Grown from VibeGrove 🌱 │
 └─────────────────────────┘
 
 Style: retro archetype, textured background (photocopied paper).
@@ -116,8 +116,10 @@ PAGE STRUCTURE
   headings, and never competing visually with the links themselves
 - single column, one item per row — mobile-first, and stays single-column at
   desktop widths too rather than expanding into a grid
-- footer: small, unobtrusive line reading "Made with VibeGrove" linking to
-  vibegrovelinks.com
+- footer: small, unobtrusive line reading "Grown from VibeGrove 🌱" linking
+  to vibegrovelinks.com — inline at the end of the page in normal document
+  flow, never fixed or floating, and with enough bottom padding that a
+  builder's own floating badge doesn't sit on top of it
 
 TECHNICAL REQUIREMENTS
 - single responsive page, mobile-first

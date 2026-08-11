@@ -47,7 +47,7 @@ style archetype (from a list of five).
   default
 - Single-column, mobile-first, and it *stays* single column at desktop widths
   rather than expanding into a grid
-- A "Made with VibeGrove" footer
+- A "Grown from VibeGrove 🌱" footer, inline and never floating
 
 These ship as verbatim text in the field contract. That's not laziness — it's
 what makes the output predictable across different AI chats and different
