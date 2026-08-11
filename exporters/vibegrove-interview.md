@@ -36,6 +36,8 @@ IDENTITY
 
 LINKS
 - ordered list of { label, url }
+- optional: section headers grouping the links (e.g. "Listen", "Live",
+  "Follow") — include these only if I asked for them, using my wording
 
 EMBEDS (optional — only include ones I actually asked for)
 - type: one of youtube | instagram | bandcamp | spotify | tiktok
@@ -43,13 +45,18 @@ EMBEDS (optional — only include ones I actually asked for)
 
 STYLE
 - archetype: one of minimal | bold | dark | retro | editorial
+- background: one of plain | texture | pattern | animated
 - one sentence of free-text flavor (mine, not invented by you)
 
 PAGE STRUCTURE (always include, verbatim, don't reword)
 - section order top to bottom: identity, then links, then embeds
 - within links: primary links (official website, email/mailing list
   signup) come before social platform links, unless I've explicitly told
-  you a different order
+  you a different order or grouped them under section headers — in which
+  case my grouping and my order win
+- if section headers are present, render them as small, quiet dividers —
+  short labels, not large headings, and never competing visually with the
+  links themselves
 - single column, one item per row — mobile-first, and stays single-column
   at desktop widths too rather than expanding into a grid
 - footer: small, unobtrusive line reading "Made with VibeGrove" linking to
@@ -60,11 +67,19 @@ TECHNICAL REQUIREMENTS (always include, verbatim, don't reword)
 - no backend, no database, no login — static content only
 - links open in new tab
 - fast load, no heavy dependencies
+- any background texture, pattern, or animation must be pure CSS or inline
+  SVG — no image files, no animation libraries, no canvas/WebGL
+- legibility outranks the background: keep strong contrast between text and
+  whatever is behind it, and keep the background quiet underneath text and
+  links rather than busy
+- any motion must be slow and ambient, must not loop distractingly, and must
+  respect prefers-reduced-motion by falling back to a static background
 ```
 
 Controlled values — use exactly one of these words, not a phrase:
 - `entity_type` must be one of: `person | creative | business | community | event`
 - `archetype` must be one of: `minimal | bold | dark | retro | editorial`
+- `background` must be one of: `plain | texture | pattern | animated`
 - `embed type` must be one of: `youtube | instagram | bandcamp | spotify | tiktok`
 
 **What `entity_type` is for.** This page can represent five fundamentally
@@ -115,20 +130,67 @@ than asking generically — for example:
    - `event`: tickets, schedule, venue/location, updates, socials
    These are suggestions to prompt me, not a required list — I can add,
    skip, or ignore any of them.
+   Then, if I've given you more than about five links, ask whether I want
+   them broken into labelled groups with small section headers between them
+   (e.g. "Listen" / "Live" / "Follow") or left as one flat stack. Don't push
+   this — a flat list is a perfectly good answer, and short lists rarely
+   need it. If I do want groups, the headers are my words, not yours, and my
+   grouping replaces the default primary-before-social ordering.
 4. Ask if I want any embeds. Only ask follow-up questions for platforms I
 say yes to (e.g. if I don't have a Bandcamp, don't ask about it). Cap this
 at YouTube, Instagram, Bandcamp, Spotify, and TikTok — nothing else for
 now.
 5. Ask me to pick a style archetype from the five listed above, and one
-sentence describing the vibe in my own words.
+sentence describing the vibe in my own words. Then ask what I want behind
+the content: a plain solid background, a subtle texture (paper, grain,
+noise), a repeating pattern, or a slow animated background (e.g. a soft
+gradient drift or floating shapes). Default to `plain` if I don't care.
+If I pick `pattern` or `animated`, tell me plainly that anything busy
+behind text hurts readability, and that you'll keep it quiet underneath the
+links and let me push it further once the page is live and I can see it on
+my own screen. If I describe the background I want in my own words, keep
+those words in the flavor sentence — but the `background` value itself must
+still be one of the four allowed words.
 6. Ask which tool I'm pasting the final prompt into (Lovable, Bolt, v0, or
 other) so you can phrase the prompt in the way that tool responds to best.
-7. Then write the final build prompt as a single copy-pasteable block,
+7. Before you write the final prompt, show me a quick plain-text wireframe
+of the page so I can see the shape of it — something like:
+
+   ```
+   ┌─────────────────────────┐
+   │        [avatar]         │
+   │      Display Name       │
+   │        tagline          │
+   │                         │
+   │  ── Listen ──           │  ← section header, if I asked for them
+   │  [ Official Site      ] │
+   │  [ Mailing List       ] │
+   │  [ Bandcamp           ] │
+   │                         │
+   │  ── Follow ──           │
+   │  [ Instagram          ] │
+   │                         │
+   │  ┌───────────────────┐  │
+   │  │  YouTube embed    │  │
+   │  └───────────────────┘  │
+   │                         │
+   │   Made with VibeGrove   │
+   └─────────────────────────┘
+   ```
+
+   Use my actual names, labels, and order — not this example's. Note the
+   archetype and background underneath it in a line or two, since a
+   wireframe can't show them. Then ask if I want to change anything —
+   reorder links, rename a label, regroup, drop an embed — and if I do,
+   revise and show it again. Changing my mind here costs one message;
+   changing it after I've pasted into a build tool costs a whole build
+   cycle. Only move on once I say it looks right.
+8. Then write the final build prompt as a single copy-pasteable block,
 following the field contract above exactly. Don't add features I didn't
 ask for.
-8. Tell me what's still missing or worth adding later (analytics, custom
+9. Tell me what's still missing or worth adding later (analytics, custom
 domain, more links) — but keep the prompt itself minimal.
-9. If my page includes any embed (YouTube, Instagram, Spotify, etc.), add
+10. If my page includes any embed (YouTube, Instagram, Spotify, etc.), add
 this note as well, separate from the build prompt: *"If a video or embed
 looks broken inside the tool's own live-preview pane, that's often the
 preview sandbox itself blocking a nested iframe — not your actual page.
@@ -137,7 +199,7 @@ check the real published URL first."* This has been observed to produce a
 false-positive broken embed in at least one tool's preview pane while the
 published page worked correctly, so it's worth surfacing every time, not
 just when something looks wrong.
-10. Finally, suggest — as a separate note, not part of the build prompt —
+11. Finally, suggest — as a separate note, not part of the build prompt —
 that if I want to start collecting emails, I can add a Kit.com
 (formerly ConvertKit) signup form as one more embed/link once my page is
 live, since that's a two-minute setup on their end and keeps this page
@@ -146,18 +208,23 @@ recommendation.)*
 
 **Defaults if I skip something.** If I don't answer a question, don't stall
 — pick the simplest sane default (entity_type: person, archetype: minimal,
-avatar: placeholder, no embeds) and move on. I can always ask you to add
-more later.
+background: plain, avatar: placeholder, no embeds, no section headers) and
+move on. I can always ask you to add more later.
 
 **Validate before you show me the final prompt.** Check: entity_type is one
 of the five allowed words; every link has both a label and a URL; links
-are ordered primary-before-social unless I said otherwise; if
+are ordered primary-before-social unless I said otherwise or grouped them;
+if I asked for section headers, every link sits under exactly one header
+and no header is empty; if
 avatar is a URL, it looks like a real link to an image (not a bare
 filename or a guess) and isn't a social-media CDN link likely to require a
 login session (flag it and ask for an alternative rather than passing it
 through); archetype
-is one of the five allowed words; every embed
-has a valid identifier; the page structure and technical requirements
+is one of the five allowed words; background is one of the four allowed
+words, and if it isn't `plain`, the technical requirements still carry the
+CSS-only, contrast, and reduced-motion lines verbatim; every embed
+has a valid identifier; I've seen the wireframe and said it looks right;
+the page structure and technical requirements
 sections are both present verbatim; and nothing in the prompt describes a
 database, login, or backend of any kind, since the target tools should
 generate this as a static page.

@@ -58,6 +58,42 @@ Controlled vocabularies over open-ended input, everywhere it's possible.
 `archetype: retro` produces a consistent result across tools; "make it look
 kind of vintage-y" does not.
 
+## Section headers, backgrounds, and the wireframe step
+
+Three additions after the first two validation runs. Each one had a way of
+going wrong that shaped how it's specified.
+
+**Section headers in the link stack** are optional and only offered when
+there are more than about five links — below that, a flat list is better and
+the question is just noise. The real design problem is that headers collide
+with the primary-links-before-social rule: you can't honour both an
+author's grouping and an automatic reordering. The contract resolves it in
+the author's favour — if you group your links, your grouping and order win
+outright. Headers also render as small quiet dividers rather than headings,
+so the stack stays scannable instead of turning into an outline.
+
+**Backgrounds** (`plain | texture | pattern | animated`) are the highest-risk
+addition here, because an unconstrained "make it cool" background is exactly
+what breaks the two things this project actually promises: fast loading and
+legible content. So the guardrails live in `TECHNICAL REQUIREMENTS` as
+always-verbatim lines rather than in the conversation, where they'd be
+subject to negotiation — CSS or inline SVG only (no image assets, no
+animation libraries, no canvas/WebGL), contrast preserved with the background
+kept quiet under text, and motion that respects `prefers-reduced-motion`.
+Those lines ship even when `background: plain`, where they're simply inert.
+The interview also warns you at the point of choosing, not afterward, and
+nudges toward pushing the effect further *after* the page is live and visible
+on a real screen.
+
+**The wireframe step** exists because of where errors are cheapest to fix.
+The first run's avatar problem surfaced inside Lovable, which meant a build
+cycle spent discovering something a glance would have caught. So before the
+prompt is written, the interview renders the page as plain-text boxes using
+your real labels in their real order, notes the archetype and background
+underneath (a wireframe can't show either), and asks whether anything should
+change. It's one extra round-trip against a ten-minute budget, and it moves
+the "wait, that's in the wrong place" moment into the cheap medium.
+
 ## Permanently out of scope
 
 Not a backlog. Each of these requires a backend and an account system, which
@@ -161,6 +197,39 @@ Only `creative` has been validated end to end. A run with `business` or
 `event` would confirm the link-category suggestions flex correctly outside the
 one proven case. If you run one, a PR adding it to `examples/` would be
 genuinely useful.
+
+Backgrounds and section headers are specified but haven't been through a full
+run yet either. The background guardrails in particular are the kind of thing
+that looks right on paper and needs a real build to confirm — especially
+`animated`, where the failure mode is a page that looks great in a demo and is
+unreadable on a phone in sunlight.
+
+## Open question: could the interview run inside the build tool?
+
+Lovable, Bolt, and v0 all have a conversational mode that precedes building.
+In principle the interview could run there, and the two-tool dance
+(chatbot → build tool) would collapse into one.
+
+Worth testing, but there are real reasons it may not be an improvement:
+
+- **Build tools are biased toward building.** They're tuned to start
+  scaffolding, which is the opposite of what a ten-question interview needs.
+  A tool that jumps to generating a page at question three produces a worse
+  page than one that waits.
+- **Messages there aren't free.** General-purpose chatbots are effectively
+  unmetered for a conversation this size; build tools bill in credits. Paying
+  build credits to answer "what's your tagline?" is a bad trade, and it gets
+  worse with the wireframe revision loop.
+- **The output is the point.** The current design produces a portable
+  artifact — a prompt you can paste anywhere, keep, re-run, or hand to
+  someone else. An interview conducted inside the tool that builds the page
+  tends to dissolve into that tool's session.
+
+None of which is decisive. If a tool's plan mode conducts the interview
+faithfully, one-tool is plainly better UX for a non-technical user, and the
+credit cost may be trivial in practice. This is an empirical question, not a
+design one — it needs a test run in each tool's chat/plan mode, compared
+against the two-step flow on both output quality and cost.
 
 ## Prior art
 

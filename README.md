@@ -53,9 +53,9 @@ predictable across AI chats and across vibe-coding tools:
 | Section | Contents |
 | --- | --- |
 | `IDENTITY` | `entity_type` (person / creative / business / community / event), display name, optional tagline, avatar (URL, text description, or none) |
-| `LINKS` | Ordered list of `{ label, url }` |
+| `LINKS` | Ordered list of `{ label, url }`, optionally grouped under your own section headers |
 | `EMBEDS` | Optional — YouTube, Instagram, Bandcamp, Spotify, TikTok only |
-| `STYLE` | `archetype` (minimal / bold / dark / retro / editorial) + one sentence of your own flavor text |
+| `STYLE` | `archetype` (minimal / bold / dark / retro / editorial), `background` (plain / texture / pattern / animated), + one sentence of your own flavor text |
 | `PAGE STRUCTURE` | Fixed and verbatim: identity → links → embeds; primary links before social; single-column at every width; "Made with VibeGrove" footer |
 | `TECHNICAL REQUIREMENTS` | Fixed and verbatim: static, no backend, no login, mobile-first, links open in a new tab |
 
@@ -63,7 +63,13 @@ predictable across AI chats and across vibe-coding tools:
 interview suggests. A band gets asked about tour dates and merch; a business
 gets asked about careers and contact sales.
 
-See [`examples/`](examples/) for real output.
+**You see a wireframe before you leave the chat.** Right before it writes the
+build prompt, the interview sketches your page as a plain-text wireframe —
+your actual labels, in your actual order — and asks whether anything should
+change. Reordering a link there costs one message. Discovering it after you've
+pasted into a build tool costs a whole build cycle.
+
+See [`examples/`](examples/) for a complete worked example.
 
 ## Explicitly out of scope
 

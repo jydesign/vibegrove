@@ -18,17 +18,59 @@ takes to build.
 | Display name / tagline | The Tidal Flats / "Surf punk from Providence, RI" |
 | Avatar | Link to the band photo hosted on their Bandcamp |
 | Links | Official site, mailing list, Bandcamp, Spotify, Instagram, YouTube |
+| Group them under headers? | Yes — "Listen" and "Follow" |
 | Embeds | One YouTube video (the new single) |
 | Style | `retro`, "like a flyer stapled to a telephone pole in 1979" |
+| Background | `texture` — "cheap photocopied paper" |
 | Target tool | Lovable |
 
-Two things the interview did on its own worth noting:
+Three things the interview did on its own worth noting:
 
 - Because `entity_type` was `creative`, it suggested listen/watch, tour dates,
   and merch categories rather than asking generically for "your links."
+- Six links crossed the threshold where it offers grouping, so it asked. A
+  flat stack would have been an equally valid answer.
 - The links were given in a jumbled order (Instagram first, official site
-  fourth). The interview reordered them primary-before-social without being
-  asked, per the `PAGE STRUCTURE` contract.
+  fourth). Once grouped, the stated grouping took precedence over the default
+  primary-before-social ordering — author's order wins.
+
+## The wireframe it showed first
+
+Before writing the prompt, the interview sketched the page and asked whether
+anything should change:
+
+```
+┌─────────────────────────┐
+│      [band photo]       │
+│    The Tidal Flats      │
+│ Surf punk from          │
+│ Providence, RI          │
+│                         │
+│  ── Listen ──           │
+│  [ Official Site      ] │
+│  [ Join the Mailing.. ] │
+│  [ Bandcamp           ] │
+│  [ Spotify            ] │
+│                         │
+│  ── Follow ──           │
+│  [ Instagram          ] │
+│  [ YouTube            ] │
+│                         │
+│  ┌───────────────────┐  │
+│  │  YouTube embed    │  │
+│  │  "Beach Erosion"  │  │
+│  └───────────────────┘  │
+│                         │
+│   Made with VibeGrove   │
+└─────────────────────────┘
+
+Style: retro archetype, textured background (photocopied paper).
+```
+
+Seeing it laid out prompted one change — "Mailing List" was originally sitting
+under "Follow," which is where it logically belongs but not where anyone looks
+for it. Moved to "Listen," next to the other things you'd click first. That's
+a one-message fix here; it'd have been a rebuild in Lovable.
 
 ---
 
@@ -46,10 +88,13 @@ IDENTITY
 - avatar: https://f4.bcbits.com/img/example-band-photo.jpg
 
 LINKS
+Section header: "Listen"
 1. { label: "Official Site", url: "https://thetidalflats.com" }
 2. { label: "Join the Mailing List", url: "https://thetidalflats.com/list" }
 3. { label: "Listen on Bandcamp", url: "https://thetidalflats.bandcamp.com" }
 4. { label: "Spotify", url: "https://open.spotify.com/artist/example" }
+
+Section header: "Follow"
 5. { label: "Instagram", url: "https://instagram.com/thetidalflats" }
 6. { label: "YouTube", url: "https://youtube.com/@thetidalflats" }
 
@@ -59,12 +104,16 @@ EMBEDS
 
 STYLE
 - archetype: retro
-- flavor: like a flyer stapled to a telephone pole in 1979
+- background: texture
+- flavor: like a flyer stapled to a telephone pole in 1979, printed on cheap
+  photocopied paper
 
 PAGE STRUCTURE
 - section order top to bottom: identity, then links, then embeds
-- within links: primary links (official website, email/mailing list signup)
-  come before social platform links
+- within links: my grouping and order win — render the section headers as
+  given, in the order given
+- render section headers as small, quiet dividers — short labels, not large
+  headings, and never competing visually with the links themselves
 - single column, one item per row — mobile-first, and stays single-column at
   desktop widths too rather than expanding into a grid
 - footer: small, unobtrusive line reading "Made with VibeGrove" linking to
@@ -75,6 +124,13 @@ TECHNICAL REQUIREMENTS
 - no backend, no database, no login — static content only
 - links open in new tab
 - fast load, no heavy dependencies
+- any background texture, pattern, or animation must be pure CSS or inline
+  SVG — no image files, no animation libraries, no canvas/WebGL
+- legibility outranks the background: keep strong contrast between text and
+  whatever is behind it, and keep the background quiet underneath text and
+  links rather than busy
+- any motion must be slow and ambient, must not loop distractingly, and must
+  respect prefers-reduced-motion by falling back to a static background
 ```
 
 ---
